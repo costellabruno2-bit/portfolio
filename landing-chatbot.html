@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nova Studio — AI-Powered Growth</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f4f0;
+    --cream: #ede9e0;
+    --accent: #c8a96e;
+    --gray: #6b6860;
+    --light-gray: #d4d1ca;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--white);
+    color: var(--black);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 28px 60px;
+    background: rgba(245,244,240,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; font-weight: 600; letter-spacing: 0.02em;
+  }
+  .nav-links { display: flex; gap: 40px; }
+  .nav-links a {
+    text-decoration: none; color: var(--gray);
+    font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--black); }
+  .nav-cta {
+    background: var(--black); color: var(--white);
+    border: none; padding: 10px 24px;
+    font-family: 'DM Sans', sans-serif; font-size: 13px;
+    letter-spacing: 0.06em; cursor: pointer;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--accent); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    padding-top: 100px;
+  }
+  .hero-left {
+    padding: 80px 60px 80px 60px;
+    display: flex; flex-direction: column; justify-content: center;
+    animation: fadeUp 0.9s ease both;
+  }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 32px;
+  }
+  .hero-tag::before {
+    content: ''; width: 24px; height: 1px; background: var(--accent);
+  }
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(52px, 5vw, 80px);
+    font-weight: 300; line-height: 1.05;
+    letter-spacing: -0.01em; margin-bottom: 28px;
+  }
+  h1 em { font-style: italic; color: var(--accent); }
+  .hero-sub {
+    font-size: 16px; color: var(--gray); line-height: 1.7;
+    max-width: 420px; margin-bottom: 48px;
+  }
+  .hero-actions { display: flex; gap: 16px; align-items: center; }
+  .btn-primary {
+    background: var(--black); color: var(--white);
+    border: none; padding: 16px 36px;
+    font-family: 'DM Sans', sans-serif; font-size: 14px;
+    letter-spacing: 0.04em; cursor: pointer;
+    transition: all 0.25s;
+  }
+  .btn-primary:hover { background: var(--accent); transform: translateY(-1px); }
+  .btn-ghost {
+    background: transparent; color: var(--black);
+    border: 1px solid var(--light-gray); padding: 16px 36px;
+    font-family: 'DM Sans', sans-serif; font-size: 14px;
+    letter-spacing: 0.04em; cursor: pointer;
+    transition: all 0.25s;
+  }
+  .btn-ghost:hover { border-color: var(--black); }
+
+  .hero-right {
+    background: var(--cream);
+    display: flex; align-items: center; justify-content: center;
+    padding: 60px 40px;
+    position: relative;
+    animation: fadeIn 1.2s ease both;
+  }
+  .hero-right::before {
+    content: 'AI';
+    position: absolute; top: 40px; right: 50px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 120px; font-weight: 300;
+    color: rgba(0,0,0,0.04); line-height: 1;
+    pointer-events: none;
+  }
+
+  /* STATS */
+  .stats {
+    border-top: 1px solid var(--light-gray);
+    display: grid; grid-template-columns: repeat(3,1fr);
+    animation: fadeUp 1s ease 0.3s both;
+  }
+  .stat {
+    padding: 48px 60px;
+    border-right: 1px solid var(--light-gray);
+  }
+  .stat:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px; font-weight: 300; color: var(--black);
+    margin-bottom: 6px;
+  }
+  .stat-label { font-size: 13px; color: var(--gray); letter-spacing: 0.04em; }
+
+  /* SERVICES */
+  .services {
+    padding: 120px 60px;
+    border-top: 1px solid var(--light-gray);
+  }
+  .section-header {
+    display: flex; justify-content: space-between;
+    align-items: flex-end; margin-bottom: 72px;
+  }
+  .section-tag {
+    font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 16px;
+  }
+  h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 3.5vw, 52px);
+    font-weight: 300; line-height: 1.15;
+  }
+  .services-grid {
+    display: grid; grid-template-columns: repeat(3,1fr); gap: 2px;
+  }
+  .service-card {
+    background: var(--cream); padding: 48px 40px;
+    transition: all 0.3s;
+    cursor: default;
+  }
+  .service-card:hover { background: var(--black); color: var(--white); }
+  .service-card:hover .service-num { color: var(--accent); }
+  .service-card:hover .service-desc { color: var(--light-gray); }
+  .service-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px; color: var(--accent);
+    margin-bottom: 24px; letter-spacing: 0.1em;
+  }
+  .service-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px; font-weight: 400;
+    margin-bottom: 16px; line-height: 1.2;
+  }
+  .service-desc { font-size: 14px; color: var(--gray); line-height: 1.7; }
+
+  /* CHATBOT */
+  .chat-section {
+    background: var(--black); color: var(--white);
+    padding: 120px 60px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+    align-items: center;
+  }
+  .chat-section h2 { color: var(--white); }
+  .chat-section .section-tag { color: var(--accent); }
+  .chat-section p { color: var(--light-gray); line-height: 1.7; margin-top: 24px; font-size: 15px; }
+
+  .chat-widget {
+    background: #161616;
+    border: 1px solid #2a2a2a;
+    overflow: hidden;
+  }
+  .chat-header {
+    background: #1e1e1e; padding: 18px 24px;
+    display: flex; align-items: center; gap: 12px;
+    border-bottom: 1px solid #2a2a2a;
+  }
+  .chat-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--accent);
+    animation: pulse 2s infinite;
+  }
+  .chat-header-text { font-size: 13px; color: #aaa; letter-spacing: 0.04em; }
+  .chat-messages {
+    padding: 24px; min-height: 320px; max-height: 320px;
+    overflow-y: auto; display: flex; flex-direction: column; gap: 16px;
+  }
+  .chat-messages::-webkit-scrollbar { width: 4px; }
+  .chat-messages::-webkit-scrollbar-track { background: #1a1a1a; }
+  .chat-messages::-webkit-scrollbar-thumb { background: #333; }
+  .msg {
+    max-width: 80%; font-size: 14px; line-height: 1.6; padding: 12px 16px;
+    animation: msgIn 0.3s ease both;
+  }
+  .msg.bot {
+    background: #232323; color: #e0ddd6;
+    border-left: 2px solid var(--accent);
+    align-self: flex-start;
+  }
+  .msg.user {
+    background: var(--accent); color: var(--black);
+    align-self: flex-end; font-weight: 500;
+  }
+  .msg.typing { background: #232323; color: #666; border-left: 2px solid #333; }
+  .typing-dots span {
+    display: inline-block; width: 6px; height: 6px;
+    border-radius: 50%; background: #666; margin: 0 2px;
+    animation: bounce 1.2s infinite;
+  }
+  .typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+  .typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+  .chat-input-area {
+    padding: 16px 20px; border-top: 1px solid #2a2a2a;
+    display: flex; gap: 12px; align-items: center;
+  }
+  .chat-input {
+    flex: 1; background: #232323; border: 1px solid #333;
+    color: var(--white); padding: 12px 16px;
+    font-family: 'DM Sans', sans-serif; font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .chat-input::placeholder { color: #555; }
+  .chat-input:focus { border-color: var(--accent); }
+  .chat-send {
+    background: var(--accent); border: none; color: var(--black);
+    width: 44px; height: 44px; cursor: pointer;
+    font-size: 18px; transition: all 0.2s;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .chat-send:hover { background: #d4b47a; transform: scale(1.05); }
+  .chat-send:disabled { background: #333; color: #666; cursor: not-allowed; transform: none; }
+
+  .quick-replies {
+    padding: 0 20px 16px; display: flex; gap: 8px; flex-wrap: wrap;
+  }
+  .quick-reply {
+    background: transparent; border: 1px solid #333; color: #aaa;
+    padding: 6px 14px; font-size: 12px; cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.2s; white-space: nowrap;
+  }
+  .quick-reply:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--light-gray);
+    padding: 48px 60px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px; font-weight: 600;
+  }
+  .footer-text { font-size: 13px; color: var(--gray); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes msgIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+  @keyframes bounce {
+    0%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-6px); }
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 20px 24px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-left { padding: 60px 24px 40px; }
+    .hero-right { display: none; }
+    .stats { grid-template-columns: 1fr; }
+    .stat { border-right: none; border-bottom: 1px solid var(--light-gray); padding: 36px 24px; }
+    .services { padding: 80px 24px; }
+    .services-grid { grid-template-columns: 1fr; }
+    .section-header { flex-direction: column; align-items: flex-start; gap: 16px; }
+    .chat-section { grid-template-columns: 1fr; padding: 80px 24px; gap: 40px; }
+    footer { flex-direction: column; gap: 16px; text-align: center; padding: 36px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Nova Studio</div>
+  <div class="nav-links">
+    <a href="#">Services</a>
+    <a href="#">Work</a>
+    <a href="#">About</a>
+  </div>
+  <button class="nav-cta">Get Started</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Miami-Based AI Agency</div>
+    <h1>We build<br><em>smarter</em><br>businesses.</h1>
+    <p class="hero-sub">AI-powered websites, chatbots, and automations that turn visitors into customers — without the complexity.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="document.querySelector('.chat-section').scrollIntoView({behavior:'smooth'})">Talk to our AI</button>
+      <button class="btn-ghost">See our work</button>
+    </div>
+  </div>
+  <div class="hero-right">
+    <svg width="280" height="280" viewBox="0 0 280 280" fill="none">
+      <circle cx="140" cy="140" r="100" stroke="#c8a96e" stroke-width="0.5" stroke-dasharray="4 6"/>
+      <circle cx="140" cy="140" r="60" stroke="#0a0a0a" stroke-width="0.5"/>
+      <circle cx="140" cy="140" r="20" fill="#c8a96e" opacity="0.3"/>
+      <circle cx="140" cy="140" r="8" fill="#c8a96e"/>
+      <line x1="140" y1="40" x2="140" y2="80" stroke="#c8a96e" stroke-width="0.5"/>
+      <line x1="140" y1="200" x2="140" y2="240" stroke="#c8a96e" stroke-width="0.5"/>
+      <line x1="40" y1="140" x2="80" y2="140" stroke="#c8a96e" stroke-width="0.5"/>
+      <line x1="200" y1="140" x2="240" y2="140" stroke="#c8a96e" stroke-width="0.5"/>
+      <text x="155" y="108" font-family="'DM Sans'" font-size="10" fill="#6b6860">AI</text>
+      <text x="155" y="125" font-family="'DM Sans'" font-size="10" fill="#6b6860">Chat</text>
+      <text x="88" y="108" font-family="'DM Sans'" font-size="10" fill="#6b6860">Auto</text>
+      <text x="84" y="125" font-family="'DM Sans'" font-size="10" fill="#6b6860">mation</text>
+      <text x="140" y="175" font-family="'DM Sans'" font-size="10" fill="#6b6860" text-anchor="middle">Landing</text>
+    </svg>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat">
+    <div class="stat-num">3×</div>
+    <div class="stat-label">Average conversion increase</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">48h</div>
+    <div class="stat-label">Average delivery time</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">100%</div>
+    <div class="stat-label">Client satisfaction rate</div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services">
+  <div class="section-header">
+    <div>
+      <div class="section-tag">What we do</div>
+      <h2>Services built<br>for results.</h2>
+    </div>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-num">01</div>
+      <div class="service-title">AI Chatbots</div>
+      <div class="service-desc">Custom assistants that answer questions, qualify leads, and book appointments — 24/7, automatically.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">02</div>
+      <div class="service-title">Landing Pages</div>
+      <div class="service-desc">High-converting pages designed to turn traffic into real customers. Fast, beautiful, mobile-first.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">03</div>
+      <div class="service-title">AI Automation</div>
+      <div class="service-desc">Connect your tools and automate repetitive tasks — from email follow-ups to social content creation.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CHATBOT -->
+<section class="chat-section">
+  <div>
+    <div class="section-tag">Live Demo</div>
+    <h2>Meet your<br>new assistant.</h2>
+    <p>This is what we build for our clients. A fully functional AI chatbot integrated into your website — trained on your business, answering in your voice.</p>
+  </div>
+
+  <div class="chat-widget">
+    <div class="chat-header">
+      <div class="chat-dot"></div>
+      <div class="chat-header-text">Nova AI Assistant · Online</div>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="msg bot">Hi! I'm Nova, an AI assistant. How can I help you grow your business today? 👋</div>
+    </div>
+    <div class="quick-replies" id="quickReplies">
+      <button class="quick-reply" onclick="sendQuick(this, 'What services do you offer?')">Our services</button>
+      <button class="quick-reply" onclick="sendQuick(this, 'How much does it cost?')">Pricing</button>
+      <button class="quick-reply" onclick="sendQuick(this, 'How fast can you deliver?')">Timeline</button>
+    </div>
+    <div class="chat-input-area">
+      <input class="chat-input" id="chatInput" type="text" placeholder="Ask anything..." onkeydown="if(event.key==='Enter') sendMessage()">
+      <button class="chat-send" id="sendBtn" onclick="sendMessage()">→</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Nova Studio</div>
+  <div class="footer-text">© 2025 Nova Studio · Miami, FL · hello@novastudio.ai</div>
+</footer>
+
+<script>
+const RESPONSES = {
+  "what services do you offer": "We offer three core services: **AI Chatbots** like this one, **Landing Pages** that convert visitors into customers, and **AI Automations** that save you hours every week. Which interests you most?",
+  "how much does it cost": "Our packages start at **$199** for a landing page and **$299** for a custom AI chatbot. We also offer bundles. Would you like a custom quote for your business?",
+  "how fast can you deliver": "Most projects are delivered in **48–72 hours**. For larger projects, we provide a timeline upfront before starting. Want to get started?",
+  "pricing": "Our packages start at **$199** for a landing page and **$299** for a custom AI chatbot. Want a free quote tailored to your business?",
+  "timeline": "We typically deliver in **48–72 hours**. Fast, reliable, no surprises. Ready to get started?",
+  "hello": "Hello! 👋 Great to meet you. What can I help you with today — chatbots, landing pages, or automations?",
+  "hi": "Hi there! How can I help your business today?",
+};
+
+const FALLBACK = [
+  "Great question! To give you the best answer, I'd recommend speaking with our team directly. Want me to set up a free 15-min call?",
+  "I appreciate you asking! Our team would love to help with that. Can I get your email to connect you with the right person?",
+  "That's something our specialists handle personally. Would you like to book a quick free consultation?",
+];
+
+let fallbackIdx = 0;
+
+function findResponse(text) {
+  const lower = text.toLowerCase().trim();
+  for (const key in RESPONSES) {
+    if (lower.includes(key)) return RESPONSES[key];
+  }
+  return FALLBACK[fallbackIdx++ % FALLBACK.length];
+}
+
+function addMsg(text, type) {
+  const msgs = document.getElementById('chatMessages');
+  const div = document.createElement('div');
+  div.className = `msg ${type}`;
+  div.innerHTML = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+  return div;
+}
+
+async function sendMessage() {
+  const input = document.getElementById('chatInput');
+  const btn = document.getElementById('sendBtn');
+  const text = input.value.trim();
+  if (!text) return;
+
+  input.value = '';
+  btn.disabled = true;
+  document.getElementById('quickReplies').style.display = 'none';
+
+  addMsg(text, 'user');
+
+  // Typing indicator
+  const typing = addMsg('<div class="typing-dots"><span></span><span></span><span></span></div>', 'bot typing');
+
+  await new Promise(r => setTimeout(r, 800 + Math.random() * 600));
+
+  typing.remove();
+  addMsg(findResponse(text), 'bot');
+  btn.disabled = false;
+  input.focus();
+}
+
+function sendQuick(el, text) {
+  document.getElementById('chatInput').value = text;
+  sendMessage();
+}
+</script>
+</body>
+</html>
